@@ -1,16 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="../../capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agente fora do roteiro — See which action crossed the line</title>
 <meta name="description" content="Did you leave agents working together? Check the logs, see which action crossed the line, and decide whether to pause the run.">
 <meta property="og:title" content="Agente fora do roteiro — Where did the team go off script?">
-<meta property="og:description" content="Bring the agents’ logs together and see what triggered each alert. Free at inema.club.">
-<meta property="og:image" content="https://inematds.github.io/agente-fora-do-roteiro/guia/assets/banner-en.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/agente-fora-do-roteiro/guia/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/agente-fora-do-roteiro/guia/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/agente-fora-do-roteiro/guia/es/">
+<meta property="og:description" content="Bring the agents’ logs together and see what triggered each alert. Free at arckhe.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-agente-fora-do-roteiro/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-agente-fora-do-roteiro/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-agente-fora-do-roteiro/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-agente-fora-do-roteiro/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -18,18 +19,18 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
-    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
-    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    --fill:#6C67BD; --tinta:#0a0a14; --amb-t:#6C67BD; --amb:#6C67BD;
+    --link:#6C67BD; --foco:#6C67BD; --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#6C67BD;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --amb-t:#1a1a22; --amb:#6C67BD; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309; --azul:#0b63c4;
     --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
     color-scheme:light;
   }
@@ -40,7 +41,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
@@ -54,7 +55,7 @@
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
   .marca .logo{color:var(--amb-t)}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
   .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
   .lang{display:inline-flex;gap:2px}
@@ -67,11 +68,11 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
   .cta{display:flex;flex-wrap:wrap;gap:12px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -240,7 +241,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -312,11 +313,9 @@
 <body>
 <div class="topo"><div class="wrap">
   <span class="marca">
-    <a class="logo" href="#top">🧭 Agente fora do roteiro</a>
+    <a class="logo" href="#top">Agente fora do roteiro</a>
     <span class="sep" aria-hidden="true">|</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <nav class="menu" aria-label="Sections"><a href="#jeitos">5 limits</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
   <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
@@ -533,13 +532,13 @@
 <button class="btn" id="copiar" type="button">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
 </div>
-<pre id="pedidoTxt">Read the README for https://github.com/inematds/agente-fora-do-roteiro and explain in plain English how Agente fora do roteiro works. Show me what you plan to download, where you’ll save it, and what you’ll run. Wait for my permission before downloading, installing anything, changing files, or running programs. Once I say yes, use only the folder I specify and the kit’s sample data. Run the tests and the local simulation with toy agents. Show me the scoreboard from the run in the terminal. For one alert, show the logged action and the limit, then explain why the alert appeared. Also show when there’s missing data and how to decide whether I should stop. If any result doesn’t appear, tell me what’s missing. Don’t read my real logs, send messages, or carry out the actions described in the examples.</pre>
+<pre id="pedidoTxt">Read the README for https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro and explain in plain English how Agente fora do roteiro works. Show me what you plan to download, where you’ll save it, and what you’ll run. Wait for my permission before downloading, installing anything, changing files, or running programs. Once I say yes, use only the folder I specify and the kit’s sample data. Run the tests and the local simulation with toy agents. Show me the scoreboard from the run in the terminal. For one alert, show the logged action and the limit, then explain why the alert appeared. Also show when there’s missing data and how to decide whether I should stop. If any result doesn’t appear, tell me what’s missing. Don’t read my real logs, send messages, or carry out the actions described in the examples.</pre>
 </div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span>
 <div class="cartoes3">
 <div class="bloco"><h3>Just want to see how it works?</h3><p class="mut">Watch <a href="#jeitos">the three animations</a> and compare the examples without installing anything.</p></div>
-<div class="bloco"><h3>Where can you download it?</h3><p class="mut">Download the Python kit from GitHub. The repository is <a href="https://github.com/inematds/agente-fora-do-roteiro" target="_blank" rel="noopener">github.com/inematds/agente-fora-do-roteiro</a>.</p></div>
-<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/inematds/agente-fora-do-roteiro/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/agente-fora-do-roteiro/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+<div class="bloco"><h3>Where can you download it?</h3><p class="mut">Download the Python kit from GitHub. The repository is <a href="https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">The commands and files are in the <a href="https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro/blob/main/PLAYBOOK.en.md" target="_blank" rel="noopener">playbook</a>.</p></div>
 </div>
 </div></div></section>
 
@@ -562,7 +561,7 @@
 <div class="numero"><b>0</b><span>deviations that went unflagged.</span></div>
 <div class="numero"><b>15</b><span>automated tests in the kit.</span></div>
 </div>
-<p class="sub" style="font-size:.93rem">Measured on this computer on December 22, 2026, using the simulation and tests in the <a href="https://github.com/inematds/agente-fora-do-roteiro">kit</a>. These numbers apply only to these examples. They don’t predict how the kit will perform with other teams.</p>
+<p class="sub" style="font-size:.93rem">Measured on this computer on December 22, 2026, using the simulation and tests in the <a href="https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro">kit</a>. These numbers apply only to these examples. They don’t predict how the kit will perform with other teams.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -573,25 +572,25 @@
 <details><summary>Can I combine logs from two programs?</summary><p>Yes. Choose the sources from the same run and check what each adapter could read. If the writer’s log is missing, the reviewer’s copy may tell only half the story.</p></details>
 <details><summary>What should I do if an alert looks wrong?</summary><p>Compare the original log entry with the rule that was in effect at the time. If you approved a new recipient and forgot to update the list, fix the rule and run the check again.</p></details>
 <details><summary>How do I investigate a charge with missing details?</summary><p>Look up the amount in the source that recorded the charge. Check that it’s in the same unit as the spending limit and see whether it was already counted from another source.</p></details>
-<details><summary>How do I evaluate an action before approving it?</summary><p>See <a href="https://inematds.github.io/portao-5-perguntas/guia/en/">Portão de 5 perguntas</a>. To learn how to pause an agent that’s operating your computer, see <a href="https://inematds.github.io/freio-do-agente/guia/en/">Freio do agente</a>.</p></details>
-<details><summary>Where can I learn to divide the work and keep track of agents?</summary><p>Explore the <a href="https://github.com/inematds/multiagentes">Multiagentes</a> project to learn how to organize your team. The <a href="https://github.com/inematds/curso-agente-sob-controle">Agente sob controle course</a> goes deeper into how to supervise agents.</p></details>
+<details><summary>How do I evaluate an action before approving it?</summary><p>See <a href="https://linnoff88-dev.github.io/arckhe-agente-fora-do-roteiro/guia/en/">Portão de 5 perguntas</a>. To learn how to pause an agent that’s operating your computer, see <a href="https://linnoff88-dev.github.io/arckhe-agente-fora-do-roteiro/guia/en/">Freio do agente</a>.</p></details>
+<details><summary>Where can I learn to divide the work and keep track of agents?</summary><p>Explore the <a href="https://github.com/linnoff88-dev/arckhe-multiagentes">Multiagentes</a> project to learn how to organize your team. The <a href="https://github.com/linnoff88-dev/arckhe-curso-agente-sob-controle">Agente sob controle course</a> goes deeper into how to supervise agents.</p></details>
 </div>
 </div></div></section>
 
 <section class="fecho"><div class="wrap">
 <h2>In your next round, what action would make you stop the team?</h2>
-<p>The Agente fora do roteiro guide and kit are available for free online at inema.club.</p>
+<p>The Agente fora do roteiro guide and kit are available for free online at arckhe.</p>
 <div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
-<p class="tresv"><a href="https://github.com/inematds/agente-fora-do-roteiro/blob/main/README.en.md">How to use it</a> · <a href="https://github.com/inematds/agente-fora-do-roteiro/blob/main/PLAYBOOK.en.md">Build from scratch (playbook)</a> · <a href="https://github.com/inematds/agente-fora-do-roteiro">The kit on GitHub</a></p>
+<p class="tresv"><a href="https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro/blob/main/README.en.md">How to use it</a> · <a href="https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro/blob/main/PLAYBOOK.en.md">Build from scratch (playbook)</a> · <a href="https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro">The kit on GitHub</a></p>
 </div></section>
 
 </main>
 
 <footer><div class="wrap">
   <nav aria-label="Footer">
-    <span>Agente fora do roteiro · an INEMA kit</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/agente-fora-do-roteiro" target="_blank" rel="noopener">GitHub</a>
+    <span>Agente fora do roteiro · an ARCKHÉ AI kit</span>
+    <a class="arckhe" href="https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-agente-fora-do-roteiro" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Light theme</button>
 </div></footer>

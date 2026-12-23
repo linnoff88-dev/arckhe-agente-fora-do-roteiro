@@ -1,10 +1,10 @@
 # Agente fora do roteiro
 
-[![Agente fora do roteiro](guia/assets/banner-es.jpg)](https://inematds.github.io/agente-fora-do-roteiro/guia/es/)
+[![Agente fora do roteiro](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-agente-fora-do-roteiro/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-[Guía y ruta de aprendizaje](https://inematds.github.io/agente-fora-do-roteiro/guia/es/) · [Playbook](PLAYBOOK.es.md) · [Kit](vigia/)
+[Guía y ruta de aprendizaje](https://linnoff88-dev.github.io/arckhe-agente-fora-do-roteiro/guia/es/) · [Playbook](PLAYBOOK.es.md) · [Kit](vigia/)
 
 ## Qué es
 
